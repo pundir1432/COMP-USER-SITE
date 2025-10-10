@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Container, Row, Col } from 'react-bootstrap';
 import { FaArrowRight, FaRobot, FaCog, FaMicrochip, FaPlay, FaCheckCircle } from 'react-icons/fa';
 
 const Home = () => {
@@ -31,9 +32,9 @@ const Home = () => {
             <div key={index} className={`carousel-item h-100 ${index === carouselIndex ? 'active' : ''}`}>
               <img src={image} className="d-block w-100 h-100" style={{ objectFit: 'cover' }} alt={`Hero ${index}`} />
               <div className="hero-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
-                <div className="container">
-                  <div className="row justify-content-center">
-                    <div className="col-12 col-md-10 col-lg-8 text-center text-white">
+                <Container>
+                  <Row className="justify-content-center">
+                    <Col xs={12} md={10} lg={8} className="text-center text-white">
                       <h1 className="display-1 fw-bold mb-3 mb-md-4 fade-in-up">
                         Build. Code. <span className="text-warning">Innovate.</span>
                       </h1>
@@ -48,9 +49,9 @@ const Home = () => {
                           <FaPlay className="me-2" /> Watch Demo
                         </button>
                       </div>
-                    </div>
-                  </div>
-                </div>
+                    </Col>
+                  </Row>
+                </Container>
               </div>
             </div>
           ))}
@@ -73,9 +74,9 @@ const Home = () => {
 
       {/* What is Participation Section */}
       <section className="py-4 py-md-5 bg-light">
-        <div className="container py-3 py-md-5">
-          <div className="row justify-content-center">
-            <div className="col-12 col-lg-10">
+        <Container className="py-3 py-md-5">
+          <Row className="justify-content-center">
+            <Col xs={12} lg={10}>
               <div className="text-center mb-4 mb-md-5">
                 <h2 className="display-4 fw-bold mb-3 mb-md-4 fade-in-up px-2">
                   What is <span className="gradient-text">Robotics Participation?</span>
@@ -84,11 +85,11 @@ const Home = () => {
                   Join the future of technology! Participate in robotics competitions, hackathons, and innovation challenges across IT, College, and Open categories.
                 </p>
               </div>
-            </div>
-          </div>
+            </Col>
+          </Row>
 
-          <div className="row g-3 g-md-4">
-            <div className="col-12 col-md-6 col-lg-4">
+          <Row className="g-3 g-md-4">
+            <Col xs={12} md={6} lg={4}>
               <div className="card card-custom h-100 text-center p-3 p-md-4 bounce-in">
                 <div className="card-body">
                   <div className="icon-circle bg-primary bg-opacity-10 mb-3 mb-md-4">
@@ -100,9 +101,9 @@ const Home = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </Col>
 
-            <div className="col-12 col-md-6 col-lg-4">
+            <Col xs={12} md={6} lg={4}>
               <div className="card card-custom h-100 text-center p-3 p-md-4 bounce-in" style={{ animationDelay: '0.2s' }}>
                 <div className="card-body">
                   <div className="icon-circle bg-success bg-opacity-10 mb-3 mb-md-4">
@@ -114,9 +115,9 @@ const Home = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </Col>
 
-            <div className="col-12 col-md-6 col-lg-4">
+            <Col xs={12} md={6} lg={4}>
               <div className="card card-custom h-100 text-center p-3 p-md-4 bounce-in" style={{ animationDelay: '0.4s' }}>
                 <div className="card-body">
                   <div className="icon-circle bg-info bg-opacity-10 mb-3 mb-md-4">
@@ -128,16 +129,16 @@ const Home = () => {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </Col>
+          </Row>
+        </Container>
       </section>
 
       {/* How to Apply Section */}
       <section className="py-4 py-md-5">
-        <div className="container py-3 py-md-5">
-          <div className="row justify-content-center">
-            <div className="col-12 col-lg-10">
+        <Container className="py-3 py-md-5">
+          <Row className="justify-content-center">
+            <Col xs={12} lg={10}>
               <div className="text-center mb-4 mb-md-5">
                 <h2 className="display-4 fw-bold mb-3 mb-md-4 fade-in-up px-2">
                   How to <span className="text-success">Participate?</span>
@@ -146,17 +147,17 @@ const Home = () => {
                   Getting started is simple. Follow these easy steps to begin your robotics journey.
                 </p>
               </div>
-            </div>
-          </div>
+            </Col>
+          </Row>
 
-          <div className="row g-3 g-md-4">
+          <Row className="g-3 g-md-4">
             {[
               { step: '01', title: 'Browse Competitions', desc: 'Explore robotics competitions in IT, College, and Open categories' },
               { step: '02', title: 'Choose Category', desc: 'Select the category that matches your expertise and interest' },
               { step: '03', title: 'Register Team', desc: 'Fill registration form and pay entry fee for your team' },
               { step: '04', title: 'Build & Compete', desc: 'Develop your robot and compete for exciting prizes' }
             ].map((item, index) => (
-              <div key={index} className="col-12 col-sm-6 col-lg-3">
+              <Col key={index} xs={12} sm={6} lg={3}>
                 <div className="text-center step-item px-2">
                   <div className="step-number mx-auto mb-3 mb-md-4">
                     {item.step}
@@ -164,17 +165,17 @@ const Home = () => {
                   <h3 className="h5 fw-bold mb-3">{item.title}</h3>
                   <p className="text-muted px-2">{item.desc}</p>
                 </div>
-              </div>
+              </Col>
             ))}
-          </div>
-        </div>
+          </Row>
+        </Container>
       </section>
 
       {/* What You Need to Do Section */}
       <section className="py-4 py-md-5 bg-light">
-        <div className="container py-3 py-md-5">
-          <div className="row align-items-center g-4 g-md-5">
-            <div className="col-12 col-lg-6 order-2 order-lg-1">
+        <Container className="py-3 py-md-5">
+          <Row className="align-items-center g-4 g-md-5">
+            <Col xs={12} lg={6} className="order-2 order-lg-1">
               <div className="px-2 px-md-0">
                 <h2 className="display-4 fw-bold mb-3 mb-md-4 fade-in-up">
                   What You Need to <span className="text-danger">Prepare?</span>
@@ -200,8 +201,9 @@ const Home = () => {
                   </Link>
                 </div>
               </div>
-            </div>
-            <div className="col-12 col-lg-6 order-1 order-lg-2">
+            </Col>
+            
+            <Col xs={12} lg={6} className="order-1 order-lg-2">
               <div className="text-center">
                 <img
                   src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop"
@@ -210,24 +212,26 @@ const Home = () => {
                   style={{ maxHeight: '400px', objectFit: 'cover' }}
                 />
               </div>
-            </div>
-          </div>
-        </div>
+            </Col>
+          </Row>
+        </Container>
       </section>
 
       {/* Success Stories Section */}
       <section className="py-5">
-        <div className="container py-5">
-          <div className="text-center mb-5">
-            <h2 className="display-4 fw-bold mb-4 fade-in-up">
-              <span className="text-primary">Success</span> Stories
-            </h2>
-            <p className="lead text-muted mx-auto fade-in-up" style={{maxWidth: '800px'}}>
-              Hear from our winners and participants who transformed their ideas into reality
-            </p>
-          </div>
+        <Container className="py-5">
+          <Row>
+            <Col xs={12} className="text-center mb-5">
+              <h2 className="display-4 fw-bold mb-4 fade-in-up">
+                <span className="text-primary">Success</span> Stories
+              </h2>
+              <p className="lead text-muted mx-auto fade-in-up" style={{maxWidth: '800px'}}>
+                Hear from our winners and participants who transformed their ideas into reality
+              </p>
+            </Col>
+          </Row>
           
-          <div className="row g-4">
+          <Row className="g-4">
             {[
               {
                 name: "Arjun Sharma",
@@ -251,7 +255,7 @@ const Home = () => {
                 prize: "₹1,50,000"
               }
             ].map((story, index) => (
-              <div key={index} className="col-lg-4 col-md-6">
+              <Col key={index} lg={4} md={6}>
                 <div className="card card-custom h-100 text-center p-4 bounce-in" style={{animationDelay: `${index * 0.2}s`}}>
                   <div className="card-body">
                     <img 
@@ -270,10 +274,10 @@ const Home = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Col>
             ))}
-          </div>
-        </div>
+          </Row>
+        </Container>
       </section>
 
       {/* Statistics Section */}
