@@ -1,0 +1,103 @@
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import * as Url from "../../../helpers/api/apiEndpoint";
+import { ownerApi } from "../../../helpers/api/apiCore";
+import { showSuccess, showError } from "../.././../helpers/Toast";
+
+export const registerClub = createAsyncThunk(
+  "club/registerClub",
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await ownerApi.post(Url.REGISTER_CLUB, data);
+      if (res?.data?.status === 200) {
+        showSuccess(res?.data?.message);
+        return res?.data;
+      } else {
+        showError(res?.data?.message || "Failed to register club");
+        return rejectWithValue(res?.data?.message || "Failed to register club");
+      }
+    } catch (error) {
+      showError(error);
+      // return rejectWithValue(error?.response?.data?.message || "Network error");
+    }
+  }
+);
+
+export const getSlots = createAsyncThunk(
+  "club/getSlots",
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await ownerApi.get(
+        `${Url.GET_SLOT}?register_club_id=${data?.register_club_id}&day=${
+          data?.day
+        }&time=${data?.time || ""}`
+      );
+      if (res?.status === 200) {
+        // showSuccess(res?.data?.message);
+        return res?.data;
+      } else {
+        showError(res?.data?.message || "Failed to create slot");
+        return rejectWithValue(res?.data?.message || "Failed to create slot");
+      }
+    } catch (error) {
+      showError(error);
+      // return rejectWithValue(error?.response?.data?.message || "Network error");
+    }
+  }
+);
+
+export const updateRegisteredClub = createAsyncThunk(
+  "club/updateRegisteredClub",
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await ownerApi.put(Url.UPDATE_REGISTERED_CLUB, data);
+      if (res?.status === 200) {
+        showSuccess(res?.data?.message);
+        return res?.data;
+      } else {
+        showError(res?.data?.message || "Failed to update club");
+        return rejectWithValue(res?.data?.message || "Failed to update club");
+      }
+    } catch (error) {
+      showError(error);
+      // return rejectWithValue(error);
+    }
+  }
+);
+
+export const createSlot = createAsyncThunk(
+  "club/createSlot",
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await ownerApi.post(Url.CREATE_SLOT, data);
+      if (res?.data?.status === 200) {
+        showSuccess(res?.data?.message);
+        return res?.data;
+      } else {
+        showError(res?.data?.message || "Failed to create slot");
+        return rejectWithValue(res?.data?.message || "Failed to create slot");
+      }
+    } catch (error) {
+      showError(error);
+      // return rejectWithValue(error);
+    }
+  }
+);
+
+export const updateCourt = createAsyncThunk(
+  "club/updateCourt",
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await ownerApi.put(Url.UPDATE_COURT, data);
+      if (res?.status === 200) {
+        // showSuccess(res?.data?.message);
+        return res?.data;
+      } else {
+        showError(res?.data?.message || "Failed to create slot");
+        return rejectWithValue(res?.data?.message || "Failed to create slot");
+      }
+    } catch (error) {
+      showError(error);
+      // return rejectWithValue(error);
+    }
+  }
+);
