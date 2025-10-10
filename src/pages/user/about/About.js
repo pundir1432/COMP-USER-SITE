@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Container, Row, Col } from 'react-bootstrap';
 import { FaRobot, FaCog, FaMicrochip, FaUsers, FaTrophy, FaGraduationCap, FaLightbulb, FaHandshake } from 'react-icons/fa';
 
 const About = () => {
@@ -43,9 +44,9 @@ const About = () => {
     <div>
       {/* Hero Section */}
       <section className="bg-gradient-primary text-white py-4 py-md-5" style={{ marginTop: '70px' }}>
-        <div className="container py-3 py-md-5">
-          <div className="row align-items-center g-4">
-            <div className="col-12 col-lg-6 text-center text-lg-start">
+        <Container className="py-3 py-md-5">
+          <Row className="align-items-center g-4">
+            <Col xs={12} lg={6} className="text-center text-lg-start">
               <h1 className="display-4 display-md-3 fw-bold mb-3 mb-md-4 fade-in-up px-2">About RoboHub</h1>
               <p className="lead mb-3 mb-md-4 fade-in-up px-2" style={{animationDelay: '0.2s'}}>
                 Empowering the next generation of innovators through robotics competitions and technology challenges.
@@ -64,24 +65,24 @@ const About = () => {
                   <small className="opacity-75">Cities</small>
                 </div>
               </div>
-            </div>
-            <div className="col-12 col-lg-6 text-center">
+            </Col>
+            <Col xs={12} lg={6} className="text-center">
               <img 
                 src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop" 
                 alt="Robotics Innovation" 
                 className="img-fluid rounded-4 shadow-lg fade-in-up"
                 style={{animationDelay: '0.3s', maxHeight: '400px', objectFit: 'cover'}}
               />
-            </div>
-          </div>
-        </div>
+            </Col>
+          </Row>
+        </Container>
       </section>
 
       {/* Mission & Vision */}
       <section className="py-4 py-md-5">
-        <div className="container py-3 py-md-4">
-          <div className="row g-3 g-md-5">
-            <div className="col-12 col-lg-6">
+        <Container className="py-3 py-md-4">
+          <Row className="g-3 g-md-5">
+            <Col xs={12} lg={6}>
               <div className="card card-custom h-100 p-3 p-md-4 border-0 bg-light">
                 <div className="card-body">
                   <div className="icon-circle bg-primary bg-opacity-10 mb-3 mb-md-4">
@@ -93,8 +94,8 @@ const About = () => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="col-12 col-lg-6">
+            </Col>
+            <Col xs={12} lg={6}>
               <div className="card card-custom h-100 p-3 p-md-4 border-0 bg-light">
                 <div className="card-body">
                   <div className="icon-circle bg-success bg-opacity-10 mb-3 mb-md-4">
@@ -106,9 +107,9 @@ const About = () => {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </Col>
+          </Row>
+        </Container>
       </section>
 
       {/* What We Do */}

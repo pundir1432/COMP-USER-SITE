@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Container, Row, Col } from 'react-bootstrap';
 import { FaMapMarkerAlt, FaCalendarAlt, FaClock, FaTrophy, FaUsers, FaFilter } from 'react-icons/fa';
 
 const Participate = () => {
@@ -137,14 +138,16 @@ const Participate = () => {
     <div>
       {/* Header Section */}
       <section className="bg-gradient-info text-white py-4 py-md-5" style={{ marginTop: '70px' }}>
-        <div className="container py-3 py-md-5">
-          <div className="text-center px-2">
-            <h1 className="display-4 display-md-3 fw-bold mb-3 mb-md-4 fade-in-up">Robotics Competitions</h1>
-            <p className="lead mb-0 mx-auto fade-in-up px-2" style={{maxWidth: '800px', opacity: '0.9'}}>
-              Choose from IT, College, and Open category robotics competitions. Register now and showcase your innovation!
-            </p>
-          </div>
-        </div>
+        <Container className="py-3 py-md-5">
+          <Row>
+            <Col xs={12} className="text-center px-2">
+              <h1 className="display-4 display-md-3 fw-bold mb-3 mb-md-4 fade-in-up">Robotics Competitions</h1>
+              <p className="lead mb-0 mx-auto fade-in-up px-2" style={{maxWidth: '800px', opacity: '0.9'}}>
+                Choose from IT, College, and Open category robotics competitions. Register now and showcase your innovation!
+              </p>
+            </Col>
+          </Row>
+        </Container>
       </section>
 
       {/* Tabs and Filter Section */}
