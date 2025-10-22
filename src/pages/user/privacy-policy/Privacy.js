@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FaShieldAlt, FaLock, FaUserShield, FaDatabase, FaCookie, FaEnvelope } from 'react-icons/fa';
+import { motion, useInView } from 'framer-motion';
+import { Col } from 'react-bootstrap';
 
 const Privacy = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
   const privacyPoints = [
     {
       icon: FaDatabase,
@@ -28,33 +31,116 @@ const Privacy = () => {
     }
   ];
 
+  // Animation refs
+  const heroRef = useRef(null);
+  const overviewRef = useRef(null);
+  const detailedRef = useRef(null);
+  const contactRef = useRef(null);
+
+  const heroInView = useInView(heroRef, { amount: 0.2 });
+  const overviewInView = useInView(overviewRef, { amount: 0.2 });
+  const detailedInView = useInView(detailedRef, { amount: 0.2 });
+  const contactInView = useInView(contactRef, { amount: 0.2 });
+
+  // Animation variants
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
+  };
+
+  const slideInLeft = {
+    hidden: { opacity: 0, x: -100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } }
+  };
+
+  const slideInRight = {
+    hidden: { opacity: 0, x: 100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 1 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const buttonHover = {
+    hover: { scale: 1.05, transition: { duration: 0.3 } }
+  };
+
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-primary text-white py-5">
+      <motion.section
+        ref={heroRef}
+        initial="hidden"
+        animate={heroInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="bg-gradient-primary text-white py-5"
+      >
         <div className="container py-5">
-          <div className="text-center">
-            <div className="icon-circle bg-white bg-opacity-20 mb-4">
+          <motion.div
+            className="text-center"
+            variants={staggerContainer}
+            initial="hidden"
+            animate={heroInView ? "visible" : "hidden"}
+          >
+            <motion.div
+              className="icon-circle bg-white bg-opacity-20 mb-4"
+              variants={fadeInUp}
+            >
               <FaShieldAlt className="text-white" size={50} />
-            </div>
-            <h1 className="display-3 fw-bold mb-4 fade-in-up">Privacy Policy</h1>
-            <p className="lead mb-0 mx-auto fade-in-up" style={{maxWidth: '800px', opacity: '0.9'}}>
+            </motion.div>
+            <motion.h1
+              className="display-3 fw-bold mb-4"
+              variants={fadeInUp}
+            >
+              Privacy Policy
+            </motion.h1>
+            <motion.p
+              className="lead mb-0 mx-auto"
+              style={{ maxWidth: '800px', opacity: '0.9' }}
+              variants={fadeInUp}
+            >
               Your privacy is important to us. Learn how we collect, use, and protect your information.
-            </p>
-            <p className="mt-3 opacity-75">Last updated: March 2024</p>
-          </div>
+            </motion.p>
+            <motion.p
+              className="mt-3 opacity-75"
+              variants={fadeInUp}
+            >
+              Last updated: March 2024
+            </motion.p>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Privacy Overview */}
-      <section className="py-5">
+      <motion.section
+        ref={overviewRef}
+        initial="hidden"
+        animate={overviewInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="py-5"
+      >
         <div className="container py-4">
-          <div className="row g-4">
+          <motion.div
+            className="row g-4"
+            variants={staggerContainer}
+            initial="hidden"
+            animate={overviewInView ? "visible" : "hidden"}
+          >
             {privacyPoints.map((point, index) => {
               const IconComponent = point.icon;
               return (
-                <div key={index} className="col-lg-3 col-md-6">
-                  <div className="card card-custom h-100 text-center p-4 bounce-in" style={{animationDelay: `${index * 0.1}s`}}>
+                <Col key={index} lg={3} md={6}>
+                  <motion.div
+                    className="card card-custom h-100 text-center p-4"
+                    variants={index % 2 === 0 ? slideInLeft : slideInRight}
+                  >
                     <div className="card-body">
                       <div className="icon-circle bg-primary bg-opacity-10 mb-4">
                         <IconComponent className="text-primary" size={30} />
@@ -62,167 +148,273 @@ const Privacy = () => {
                       <h5 className="fw-bold mb-3">{point.title}</h5>
                       <p className="text-muted small">{point.description}</p>
                     </div>
-                  </div>
-                </div>
+                  </motion.div>
+                </Col>
               );
             })}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Detailed Privacy Policy */}
-      <section className="py-5 bg-light">
+      <motion.section
+        ref={detailedRef}
+        initial="hidden"
+        animate={detailedInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="py-5 bg-light"
+      >
         <div className="container py-4">
           <div className="row">
             <div className="col-lg-8 mx-auto">
-              <div className="card card-custom p-4 border-0">
+              <motion.div
+                className="card card-custom p-4 border-0"
+                variants={staggerContainer}
+                initial="hidden"
+                animate={detailedInView ? "visible" : "hidden"}
+              >
                 <div className="card-body">
-                  <h2 className="h3 fw-bold mb-4">Detailed Privacy Policy</h2>
+                  <motion.h2 className="h3 fw-bold mb-4" variants={fadeInUp}>
+                    Detailed Privacy Policy
+                  </motion.h2>
                   
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">1. Information We Collect</h3>
-                    <p className="text-muted mb-3">
-                      We collect information you provide directly to us, such as when you:
-                    </p>
-                    <ul className="text-muted">
-                      <li>Register for competitions</li>
-                      <li>Create an account on our platform</li>
-                      <li>Contact us for support</li>
-                      <li>Subscribe to our newsletter</li>
-                      <li>Participate in surveys or feedback forms</li>
-                    </ul>
-                    <p className="text-muted">
-                      This may include your name, email address, phone number, educational institution, 
-                      and competition-related information.
-                    </p>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">2. How We Use Your Information</h3>
-                    <p className="text-muted mb-3">
-                      We use the information we collect to:
-                    </p>
-                    <ul className="text-muted">
-                      <li>Process competition registrations and manage events</li>
-                      <li>Communicate with you about competitions and updates</li>
-                      <li>Provide customer support and respond to inquiries</li>
-                      <li>Improve our platform and services</li>
-                      <li>Send promotional materials (with your consent)</li>
-                      <li>Ensure platform security and prevent fraud</li>
-                    </ul>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">3. Information Sharing</h3>
-                    <p className="text-muted mb-3">
-                      We do not sell, trade, or otherwise transfer your personal information to third parties, except:
-                    </p>
-                    <ul className="text-muted">
-                      <li>With your explicit consent</li>
-                      <li>To competition partners for event management purposes</li>
-                      <li>To comply with legal obligations</li>
-                      <li>To protect our rights and safety</li>
-                      <li>In connection with a business transfer or merger</li>
-                    </ul>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">4. Data Security</h3>
-                    <p className="text-muted">
-                      We implement appropriate technical and organizational measures to protect your personal 
-                      information against unauthorized access, alteration, disclosure, or destruction. This includes:
-                    </p>
-                    <ul className="text-muted">
-                      <li>SSL encryption for data transmission</li>
-                      <li>Secure servers and databases</li>
-                      <li>Regular security audits and updates</li>
-                      <li>Access controls and authentication</li>
-                      <li>Employee training on data protection</li>
-                    </ul>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">5. Cookies and Tracking</h3>
-                    <p className="text-muted">
-                      We use cookies and similar technologies to enhance your experience on our platform. 
-                      Cookies help us remember your preferences, analyze site traffic, and provide personalized content. 
-                      You can control cookie settings through your browser preferences.
-                    </p>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">6. Your Rights</h3>
-                    <p className="text-muted mb-3">
-                      You have the right to:
-                    </p>
-                    <ul className="text-muted">
-                      <li>Access your personal information</li>
-                      <li>Correct inaccurate or incomplete data</li>
-                      <li>Delete your account and personal information</li>
-                      <li>Opt-out of marketing communications</li>
-                      <li>Data portability</li>
-                      <li>Lodge a complaint with supervisory authorities</li>
-                    </ul>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">7. Data Retention</h3>
-                    <p className="text-muted">
-                      We retain your personal information only as long as necessary to fulfill the purposes 
-                      outlined in this policy, comply with legal obligations, resolve disputes, and enforce agreements. 
-                      Competition data may be retained for historical and statistical purposes.
-                    </p>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">8. Children's Privacy</h3>
-                    <p className="text-muted">
-                      Our platform is not intended for children under 13 years of age. We do not knowingly 
-                      collect personal information from children under 13. If you are a parent or guardian and 
-                      believe your child has provided us with personal information, please contact us.
-                    </p>
-                  </div>
-
-                  <div className="mb-5">
-                    <h3 className="h5 fw-bold mb-3 text-primary">9. Changes to This Policy</h3>
-                    <p className="text-muted">
-                      We may update this privacy policy from time to time. We will notify you of any changes 
-                      by posting the new policy on this page and updating the "Last updated" date. 
-                      We encourage you to review this policy periodically.
-                    </p>
-                  </div>
-
-                  <div className="alert alert-info border-0">
+                  {[
+                    {
+                      title: '1. Information We Collect',
+                      content: (
+                        <>
+                          <p className="text-muted mb-3">
+                            We collect information you provide directly to us, such as when you:
+                          </p>
+                          <motion.ul
+                            className="text-muted"
+                            variants={staggerContainer}
+                            initial="hidden"
+                            animate={detailedInView ? "visible" : "hidden"}
+                          >
+                            {[
+                              'Register for competitions',
+                              'Create an account on our platform',
+                              'Contact us for support',
+                              'Subscribe to our newsletter',
+                              'Participate in surveys or feedback forms'
+                            ].map((item, index) => (
+                              <motion.li key={index} variants={fadeInUp}>{item}</motion.li>
+                            ))}
+                          </motion.ul>
+                          <p className="text-muted">
+                            This may include your name, email address, phone number, educational institution,
+                            and competition-related information.
+                          </p>
+                        </>
+                      )
+                    },
+                    {
+                      title: '2. How We Use Your Information',
+                      content: (
+                        <>
+                          <p className="text-muted mb-3">
+                            We use the information we collect to:
+                          </p>
+                          <motion.ul
+                            className="text-muted"
+                            variants={staggerContainer}
+                            initial="hidden"
+                            animate={detailedInView ? "visible" : "hidden"}
+                          >
+                            {[
+                              'Process competition registrations and manage events',
+                              'Communicate with you about competitions and updates',
+                              'Provide customer support and respond to inquiries',
+                              'Improve our platform and services',
+                              'Send promotional materials (with your consent)',
+                              'Ensure platform security and prevent fraud'
+                            ].map((item, index) => (
+                              <motion.li key={index} variants={fadeInUp}>{item}</motion.li>
+                            ))}
+                          </motion.ul>
+                        </>
+                      )
+                    },
+                    {
+                      title: '3. Information Sharing',
+                      content: (
+                        <>
+                          <p className="text-muted mb-3">
+                            We do not sell, trade, or otherwise transfer your personal information to third parties, except:
+                          </p>
+                          <motion.ul
+                            className="text-muted"
+                            variants={staggerContainer}
+                            initial="hidden"
+                            animate={detailedInView ? "visible" : "hidden"}
+                          >
+                            {[
+                              'With your explicit consent',
+                              'To competition partners for event management purposes',
+                              'To comply with legal obligations',
+                              'To protect our rights and safety',
+                              'In connection with a business transfer or merger'
+                            ].map((item, index) => (
+                              <motion.li key={index} variants={fadeInUp}>{item}</motion.li>
+                            ))}
+                          </motion.ul>
+                        </>
+                      )
+                    },
+                    {
+                      title: '4. Data Security',
+                      content: (
+                        <>
+                          <p className="text-muted">
+                            We implement appropriate technical and organizational measures to protect your personal
+                            information against unauthorized access, alteration, disclosure, or destruction. This includes:
+                          </p>
+                          <motion.ul
+                            className="text-muted"
+                            variants={staggerContainer}
+                            initial="hidden"
+                            animate={detailedInView ? "visible" : "hidden"}
+                          >
+                            {[
+                              'SSL encryption for data transmission',
+                              'Secure servers and databases',
+                              'Regular security audits and updates',
+                              'Access controls and authentication',
+                              'Employee training on data protection'
+                            ].map((item, index) => (
+                              <motion.li key={index} variants={fadeInUp}>{item}</motion.li>
+                            ))}
+                          </motion.ul>
+                        </>
+                      )
+                    },
+                    {
+                      title: '5. Cookies and Tracking',
+                      content: (
+                        <p className="text-muted">
+                          We use cookies and similar technologies to enhance your experience on our platform.
+                          Cookies help us remember your preferences, analyze site traffic, and provide personalized content.
+                          You can control cookie settings through your browser preferences.
+                        </p>
+                      )
+                    },
+                    {
+                      title: '6. Your Rights',
+                      content: (
+                        <>
+                          <p className="text-muted mb-3">
+                            You have the right to:
+                          </p>
+                          <motion.ul
+                            className="text-muted"
+                            variants={staggerContainer}
+                            initial="hidden"
+                            animate={detailedInView ? "visible" : "hidden"}
+                          >
+                            {[
+                              'Access your personal information',
+                              'Correct inaccurate or incomplete data',
+                              'Delete your account and personal information',
+                              'Opt-out of marketing communications',
+                              'Data portability',
+                              'Lodge a complaint with supervisory authorities'
+                            ].map((item, index) => (
+                              <motion.li key={index} variants={fadeInUp}>{item}</motion.li>
+                            ))}
+                          </motion.ul>
+                        </>
+                      )
+                    },
+                    {
+                      title: '7. Data Retention',
+                      content: (
+                        <p className="text-muted">
+                          We retain your personal information only as long as necessary to fulfill the purposes
+                          outlined in this policy, comply with legal obligations, resolve disputes, and enforce agreements.
+                          Competition data may be retained for historical and statistical purposes.
+                        </p>
+                      )
+                    },
+                    {
+                      title: '8. Children\'s Privacy',
+                      content: (
+                        <p className="text-muted">
+                          Our platform is not intended for children under 13 years of age. We do not knowingly
+                          collect personal information from children under 13. If you are a parent or guardian and
+                          believe your child has provided us with personal information, please contact us.
+                        </p>
+                      )
+                    },
+                    {
+                      title: '9. Changes to This Policy',
+                      content: (
+                        <p className="text-muted">
+                          We may update this privacy policy from time to time. We will notify you of any changes
+                          by posting the new policy on this page and updating the "Last updated" date.
+                          We encourage you to review this policy periodically.
+                        </p>
+                      )
+                    }
+                  ].map((section, index) => (
+                    <motion.div key={index} className="mb-5" variants={fadeInUp}>
+                      <h3 className="h5 fw-bold mb-3 text-primary">{section.title}</h3>
+                      {section.content}
+                    </motion.div>
+                  ))}
+                  <motion.div
+                    className="alert alert-info border-0"
+                    variants={fadeInUp}
+                  >
                     <div className="d-flex align-items-center">
                       <FaEnvelope className="text-info me-3" size={24} />
                       <div>
                         <h6 className="fw-bold mb-1">Questions or Concerns?</h6>
                         <p className="mb-0 small">
-                          If you have any questions about this privacy policy or our data practices, 
+                          If you have any questions about this privacy policy or our data practices,
                           please contact us at <strong>privacy@robohub.com</strong>
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Contact Section */}
-      <section className="py-5 bg-gradient-success text-white text-center">
+      <motion.section
+        ref={contactRef}
+        initial="hidden"
+        animate={contactInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="py-5 bg-gradient-success text-white text-center"
+      >
         <div className="container py-4">
-          <h2 className="h3 fw-bold mb-3">Need More Information?</h2>
-          <p className="mb-4 opacity-90">
+          <motion.h2
+            className="h3 fw-bold mb-3"
+            variants={fadeInUp}
+          >
+            Need More Information?
+          </motion.h2>
+          <motion.p
+            className="mb-4 opacity-90"
+            variants={fadeInUp}
+          >
             Our privacy team is here to help answer any questions you may have.
-          </p>
-          <a href="mailto:privacy@robohub.com" className="btn btn-warning-custom btn-lg">
+          </motion.p>
+          <motion.a
+            href="mailto:privacy@robohub.com"
+            className="btn btn-warning-custom btn-lg"
+            whileHover="hover"
+            variants={buttonHover}
+          >
             Contact Privacy Team
-          </a>
+          </motion.a>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

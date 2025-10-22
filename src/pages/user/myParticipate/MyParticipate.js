@@ -1,12 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { FaMapMarkerAlt, FaCalendarAlt, FaClock, FaTrophy, FaEye, FaDownload } from 'react-icons/fa';
+import { motion, useInView, useAnimation } from 'framer-motion';
 
 const MyParticipate = () => {
   const [activeTab, setActiveTab] = useState('ongoing');
-  
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   const myParticipations = {
     ongoing: [
@@ -71,6 +68,56 @@ const MyParticipate = () => {
     ]
   };
 
+  // Animation controls
+  const headerRef = useRef(null);
+  const tabsRef = useRef(null);
+  const contentRef = useRef(null);
+  const statsRef = useRef(null);
+
+  const headerInView = useInView(headerRef, { amount: 0.2 });
+  const tabsInView = useInView(tabsRef, { amount: 0.2 });
+  const contentInView = useInView(contentRef, { amount: 0.2 });
+  const statsInView = useInView(statsRef, { amount: 0.2 });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  // Animation variants
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
+  };
+
+  const slideInLeft = {
+    hidden: { opacity: 0, x: -100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } }
+  };
+
+  const slideInRight = {
+    hidden: { opacity: 0, x: 100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } }
+  };
+
+  const scaleIn = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.6, ease: 'easeOut' } }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 1 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const buttonHover = {
+    hover: { scale: 1.05, transition: { duration: 0.3 } }
+  };
+
   const getStatusBadge = (status, result = null) => {
     switch (status) {
       case 'Registered':
@@ -97,178 +144,206 @@ const MyParticipate = () => {
   return (
     <div>
       {/* Header Section */}
-      <section className="bg-gradient-success text-white py-5">
+      <motion.section
+        ref={headerRef}
+        initial="hidden"
+        animate={headerInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="bg-gradient-success text-white py-5"
+      >
         <div className="container py-4">
-          <div className="text-center">
-            <h1 className="display-4 fw-bold mb-3 fade-in-up">My Participations</h1>
-            <p className="lead mb-0 mx-auto fade-in-up" style={{maxWidth: '600px', opacity: '0.9'}}>
+          <motion.div className="text-center" variants={staggerContainer} initial="hidden" animate={headerInView ? "visible" : "hidden"}>
+            <motion.h1 className="display-4 fw-bold mb-3" variants={fadeInUp}>
+              My Participations
+            </motion.h1>
+            <motion.p
+              className="lead mb-0 mx-auto"
+              style={{ maxWidth: '600px', opacity: '0.9' }}
+              variants={fadeInUp}
+            >
               Track your robotics competition journey and achievements
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Tabs Section */}
-      <section className="py-4 bg-light">
+      <motion.section
+        ref={tabsRef}
+        initial="hidden"
+        animate={tabsInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="py-4 bg-light"
+      >
         <div className="container">
-          <ul className="nav nav-pills justify-content-center gap-3">
-            <li className="nav-item">
-              <button
-                className={`nav-link ${activeTab === 'ongoing' ? 'active' : ''} px-4 py-2 rounded-pill fw-semibold`}
-                onClick={() => setActiveTab('ongoing')}
-              >
-                Ongoing ({myParticipations.ongoing.length})
-              </button>
-            </li>
-            <li className="nav-item">
-              <button
-                className={`nav-link ${activeTab === 'completed' ? 'active' : ''} px-4 py-2 rounded-pill fw-semibold`}
-                onClick={() => setActiveTab('completed')}
-              >
-                Completed ({myParticipations.completed.length})
-              </button>
-            </li>
-            <li className="nav-item">
-              <button
-                className={`nav-link ${activeTab === 'cancelled' ? 'active' : ''} px-4 py-2 rounded-pill fw-semibold`}
-                onClick={() => setActiveTab('cancelled')}
-              >
-                Cancelled ({myParticipations.cancelled.length})
-              </button>
-            </li>
-          </ul>
+          <motion.ul
+            className="nav nav-pills justify-content-center gap-3"
+            variants={staggerContainer}
+            initial="hidden"
+            animate={tabsInView ? "visible" : "hidden"}
+          >
+            {['ongoing', 'completed', 'cancelled'].map((tab, index) => (
+              <motion.li key={tab} className="nav-item" variants={slideInLeft}>
+                <motion.button
+                  className={`nav-link ${activeTab === tab ? 'active' : ''} px-4 py-2 rounded-pill fw-semibold`}
+                  onClick={() => setActiveTab(tab)}
+                  whileHover="hover"
+                  variants={buttonHover}
+                >
+                  {tab.charAt(0).toUpperCase() + tab.slice(1)} ({myParticipations[tab].length})
+                </motion.button>
+              </motion.li>
+            ))}
+          </motion.ul>
         </div>
-      </section>
+      </motion.section>
 
       {/* Content Section */}
-      <section className="py-5">
+      <motion.section
+        ref={contentRef}
+        initial="hidden"
+        animate={contentInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="py-5"
+      >
         <div className="container">
           {myParticipations[activeTab].length === 0 ? (
-            <div className="text-center py-5">
+            <motion.div
+              className="text-center py-5"
+              variants={fadeInUp}
+              initial="hidden"
+              animate={contentInView ? "visible" : "hidden"}
+            >
               <div className="mb-4">
                 <i className="fas fa-robot fa-4x text-muted"></i>
               </div>
               <h4 className="text-muted">No {activeTab} participations found</h4>
               <p className="text-muted">Start participating in robotics competitions to see them here!</p>
-            </div>
+            </motion.div>
           ) : (
-            <div className="row g-4">
-              {myParticipations[activeTab].map((event, index) => (
-                <div key={event.id} className="col-lg-6 col-xl-4">
-                  <div className="card card-custom h-100 bounce-in" style={{animationDelay: `${index * 0.1}s`}}>
-                    <div className="position-relative overflow-hidden">
-                      <img
-                        src={event.image}
-                        alt={event.title}
-                        className="card-img-top"
-                        style={{height: '200px'}}
-                      />
-                      <div className="position-absolute top-0 end-0 m-3">
-                        {getStatusBadge(event.status, event.result)}
-                      </div>
-                      <div className="position-absolute top-0 start-0 m-3">
-                        <span className="badge bg-dark">{event.category}</span>
-                      </div>
-                    </div>
-                    
-                    <div className="card-body p-4">
-                      <h5 className="card-title fw-bold mb-3">{event.title}</h5>
-                      
-                      <div className="d-flex justify-content-between align-items-center mb-3">
-                        <div>
-                          <span className="h6 fw-bold text-primary mb-0">{event.price}</span>
-                          <small className="text-muted ms-2">Entry Fee</small>
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              animate={contentInView ? "visible" : "hidden"}
+            >
+              <div className="row g-4">
+                {myParticipations[activeTab].map((event, index) => (
+                  <div key={event.id} className="col-lg-6 col-xl-4">
+                    <motion.div
+                      className="card card-custom h-100"
+                      variants={index % 2 === 0 ? slideInLeft : slideInRight}
+                    >
+                      <div className="position-relative overflow-hidden">
+                        <img
+                          src={event.image}
+                          alt={event.title}
+                          className="card-img-top"
+                          style={{ height: '200px' }}
+                        />
+                        <div className="position-absolute top-0 end-0 m-3">
+                          {getStatusBadge(event.status, event.result)}
                         </div>
-                        <div>
-                          <FaTrophy className="text-warning me-1" size={14} />
-                          <small className="text-muted">{event.winPrice}</small>
+                        <div className="position-absolute top-0 start-0 m-3">
+                          <span className="badge bg-dark">{event.category}</span>
                         </div>
                       </div>
-                      
-                      <div className="mb-3">
-                        <div className="d-flex align-items-center mb-2">
-                          <FaMapMarkerAlt className="text-danger me-2" size={14} />
-                          <small className="text-muted">{event.location}</small>
+                      <div className="card-body p-4">
+                        <h5 className="card-title fw-bold mb-3">{event.title}</h5>
+                        <div className="d-flex justify-content-between align-items-center mb-3">
+                          <div>
+                            <span className="h6 fw-bold text-primary mb-0">{event.price}</span>
+                            <small className="text-muted ms-2">Entry Fee</small>
+                          </div>
+                          <div>
+                            <FaTrophy className="text-warning me-1" size={14} />
+                            <small className="text-muted">{event.winPrice}</small>
+                          </div>
                         </div>
-                        <div className="d-flex align-items-center mb-2">
-                          <FaCalendarAlt className="text-primary me-2" size={14} />
-                          <small className="text-muted">{event.date}</small>
+                        <div className="mb-3">
+                          <div className="d-flex align-items-center mb-2">
+                            <FaMapMarkerAlt className="text-danger me-2" size={14} />
+                            <small className="text-muted">{event.location}</small>
+                          </div>
+                          <div className="d-flex align-items-center mb-2">
+                            <FaCalendarAlt className="text-primary me-2" size={14} />
+                            <small className="text-muted">{event.date}</small>
+                          </div>
+                          <div className="d-flex align-items-center mb-2">
+                            <FaClock className="text-success me-2" size={14} />
+                            <small className="text-muted">{event.time}</small>
+                          </div>
+                          <div className="d-flex align-items-center">
+                            <small className="text-muted">
+                              <strong>Registered:</strong> {event.registrationDate}
+                            </small>
+                          </div>
                         </div>
-                        <div className="d-flex align-items-center mb-2">
-                          <FaClock className="text-success me-2" size={14} />
-                          <small className="text-muted">{event.time}</small>
-                        </div>
-                        <div className="d-flex align-items-center">
-                          <small className="text-muted">
-                            <strong>Registered:</strong> {event.registrationDate}
-                          </small>
-                        </div>
-                      </div>
-
-                      {event.reason && (
-                        <div className="alert alert-warning py-2 mb-3">
-                          <small><strong>Reason:</strong> {event.reason}</small>
-                        </div>
-                      )}
-                      
-                      <div className="d-grid gap-2">
-                        <button
-                          onClick={() => handleViewDetails(event.id)}
-                          className="btn btn-outline-primary btn-sm"
-                        >
-                          <FaEye className="me-1" /> View Details
-                        </button>
-                        {event.status === 'Completed' && (
-                          <button
-                            onClick={() => handleDownloadCertificate(event.id)}
-                            className="btn btn-success-custom btn-sm"
-                          >
-                            <FaDownload className="me-1" /> Download Certificate
-                          </button>
+                        {event.reason && (
+                          <div className="alert alert-warning py-2 mb-3">
+                            <small><strong>Reason:</strong> {event.reason}</small>
+                          </div>
                         )}
+                        <motion.div className="d-grid gap-2" variants={staggerContainer} initial="hidden" animate="visible">
+                          <motion.button
+                            onClick={() => handleViewDetails(event.id)}
+                            className="btn btn-outline-primary btn-sm"
+                            whileHover="hover"
+                            variants={buttonHover}
+                          >
+                            <FaEye className="me-1" /> View Details
+                          </motion.button>
+                          {event.status === 'Completed' && (
+                            <motion.button
+                              onClick={() => handleDownloadCertificate(event.id)}
+                              className="btn btn-success-custom btn-sm"
+                              whileHover="hover"
+                              variants={buttonHover}
+                            >
+                              <FaDownload className="me-1" /> Download Certificate
+                            </motion.button>
+                          )}
+                        </motion.div>
                       </div>
-                    </div>
+                    </motion.div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </motion.div>
           )}
         </div>
-      </section>
+      </motion.section>
 
       {/* Summary Stats */}
-      <section className="py-5 bg-light">
+      <motion.section
+        ref={statsRef}
+        initial="hidden"
+        animate={statsInView ? "visible" : "hidden"}
+        variants={fadeInUp}
+        className="py-5 bg-light"
+      >
         <div className="container">
-          <div className="row g-4 text-center">
-            <div className="col-6 col-md-3">
-              <div className="fade-in-up">
-                <div className="h2 fw-bold text-primary mb-2">
-                  {myParticipations.ongoing.length + myParticipations.completed.length}
-                </div>
-                <div className="text-muted">Total Participations</div>
+          <motion.div
+            className="row g-4 text-center"
+            variants={staggerContainer}
+            initial="hidden"
+            animate={statsInView ? "visible" : "hidden"}
+          >
+            {[
+              { number: myParticipations.ongoing.length + myParticipations.completed.length, label: 'Total Participations', color: 'primary' },
+              { number: myParticipations.completed.length, label: 'Completed', color: 'success' },
+              { number: myParticipations.ongoing.length, label: 'Ongoing', color: 'warning' },
+              { number: 1, label: 'Awards Won', color: 'info' }
+            ].map((stat, index) => (
+              <div key={index} className="col-6 col-md-3">
+                <motion.div variants={scaleIn}>
+                  <div className={`h2 fw-bold text-${stat.color} mb-2`}>{stat.number}</div>
+                  <div className="text-muted">{stat.label}</div>
+                </motion.div>
               </div>
-            </div>
-            <div className="col-6 col-md-3">
-              <div className="fade-in-up" style={{animationDelay: '0.1s'}}>
-                <div className="h2 fw-bold text-success mb-2">{myParticipations.completed.length}</div>
-                <div className="text-muted">Completed</div>
-              </div>
-            </div>
-            <div className="col-6 col-md-3">
-              <div className="fade-in-up" style={{animationDelay: '0.2s'}}>
-                <div className="h2 fw-bold text-warning mb-2">{myParticipations.ongoing.length}</div>
-                <div className="text-muted">Ongoing</div>
-              </div>
-            </div>
-            <div className="col-6 col-md-3">
-              <div className="fade-in-up" style={{animationDelay: '0.3s'}}>
-                <div className="h2 fw-bold text-info mb-2">1</div>
-                <div className="text-muted">Awards Won</div>
-              </div>
-            </div>
-          </div>
+            ))}
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

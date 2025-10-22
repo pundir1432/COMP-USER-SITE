@@ -1,26 +1,16 @@
 import { useState } from "react";
 import {
-  FaSearch,
-  FaTimes,
   FaBell,
-  FaChevronDown,
-  FaChevronUp,
   FaUserCircle,
   FaBars,
 } from "react-icons/fa";
 import { Dropdown } from "react-bootstrap";
 import { getOwnerFromSession } from "../../../helpers/api/apiCore";
-// import { useDispatch } from "react-redux";
-// import { logout } from "../../../redux/admin/auth/slice";
 import { NavLink } from "react-router-dom";
-// import { resetOwnerClub } from "../../../redux/admin/manualBooking/slice";
 
-const AdminTopbar = ({ onToggleSidebar, sidebarOpen, onToggleCollapse, sidebarCollapsed }) => {
+const AdminTopbar = ({ onToggleSidebar, onToggleCollapse, sidebarCollapsed }) => {
   const user = getOwnerFromSession();
-  const [searchValue, setSearchValue] = useState("");
   const [isOpen, setIsOpen] = useState(false);
-  // const dispatch = useDispatch();
-  const handleClearSearch = () => setSearchValue("");
 
   return (
     <header
@@ -44,32 +34,8 @@ const AdminTopbar = ({ onToggleSidebar, sidebarOpen, onToggleCollapse, sidebarCo
       >
         <FaBars />
       </button>
-      {/* Search Bar */}
-      {/* <div
-        className="d-flex align-items-center px-3 py-2 "
-        style={{
-          width: "900px",
-
-          borderRadius: "10px",
-        }}
-      >
-        <FaSearch className="text-muted me-2" />
-        <input
-          type="text"
-          value={searchValue}
-          placeholder="Type to search..."
-          className="form-control border-0 bg-transparent shadow-none"
-          onChange={(e) => setSearchValue(e.target.value)}
-          style={{ fontSize: "14px", color: "#333" }}
-        />
-        {searchValue && (
-          <FaTimes
-            className="text-muted ms-2"
-            style={{ cursor: "pointer" }}
-            onClick={handleClearSearch}
-          />
-        )}
-      </div> */}
+    
+    
 
       {/* User Dropdown + Bell Icon */}
       <div className="d-flex align-items-center gap-2 gap-md-4">
@@ -123,15 +89,6 @@ const AdminTopbar = ({ onToggleSidebar, sidebarOpen, onToggleCollapse, sidebarCo
           >
             <Dropdown.Item as={NavLink} to="/admin/profile">
               Edit Profile
-            </Dropdown.Item>
-            <Dropdown.Item as={NavLink} to="/admin/my-club">
-              My Club
-            </Dropdown.Item>
-            <Dropdown.Item
-              as={NavLink}
-              to="/admin/court-availability"
-            >
-              Court Availability
             </Dropdown.Item>
             <Dropdown.Item as={NavLink} to="/admin/customer-reviews">
               Review & Rating
