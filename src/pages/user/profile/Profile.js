@@ -1,61 +1,32 @@
-import { useEffect, useState } from "react";
-import { FaCamera, FaUserCircle } from "react-icons/fa";
-import { getUserFromSession } from "../../../helpers/api/apiCore";
-import { useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { ButtonLoading } from "../../../helpers/loading/Loaders";
-import { getUserProfile, updateUser } from "../../../redux/user/auth/authThunk";
+import React, { useEffect, useState, useRef } from 'react';
+import { FaCamera, FaUserCircle } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+import { motion, useInView } from 'framer-motion';
 
 const Profile = () => {
-  const User = getUserFromSession();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const { user, userLoading, userError } = useSelector((state) => state?.userAuth);
-  const store = useSelector((state) => state?.userAuth);
 
-  // Format date for input
-  const formatDateForInput = (isoDate) => {
-    if (!isoDate) return "";
-    const date = new Date(isoDate);
-    const year = date.getFullYear();
-    const month = `${date.getMonth() + 1}`.padStart(2, "0");
-    const day = `${date.getDate()}`.padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  };
-
-  // Initial form data state
+  // Static form data
   const initialFormData = {
-    fullName: user?.response?.name || store?.userSignUp?.response?.name || User?.name || "",
-    email: user?.response?.email || store?.userSignUp?.response?.email || User?.email || "",
-    phone: user?.response?.phoneNumber || store?.userSignUp?.response?.phoneNumber || User?.phoneNumber || "",
-    dob: formatDateForInput(user?.response?.dob) || "",
-    location: "Chandigarh",
-    gender: user?.response?.gender || User?.gender || "",
-    profileImage: user?.response?.profilePic || store?.userSignUp?.response?.profilePic || User?.profilePic || "",
+    fullName: 'John Doe',
+    email: 'john.doe@example.com',
+    phone: '9876543210',
+    dob: '1995-05-15',
+    location: 'Chandigarh',
+    gender: 'Male',
+    profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face',
   };
 
   const [formData, setFormData] = useState(initialFormData);
-  const [initialState, setInitialState] = useState(initialFormData);
+  const [initialState] = useState(initialFormData);
 
-  // Fetch user profile and update form data
+  // Animation refs
+  const formRef = useRef(null);
+  const formInView = useInView(formRef, { amount: 0.2 });
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    dispatch(getUserProfile()).then((result) => {
-      if (result.payload) {
-        const newFormData = {
-          fullName: result.payload.response?.name || User?.name || "",
-          email: result.payload.response?.email || User?.email || "",
-          phone: result.payload.response?.phoneNumber || User?.phoneNumber || "",
-          dob: formatDateForInput(result.payload.response?.dob) || "",
-          location: "Chandigarh",
-          gender: result.payload.response?.gender || User?.gender || "",
-          profileImage: result.payload.response?.profilePic || User?.profilePic || "",
-        };
-        setFormData(newFormData);
-        setInitialState(newFormData); // Store initial state for comparison
-      }
-    });
-  }, [dispatch]);
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -73,227 +44,253 @@ const Profile = () => {
     }
   };
 
-  const dataURLtoBlob = (dataURL) => {
-    const [header, base64] = dataURL.split(",");
-    const mimeMatch = header.match(/:(.*?);/);
-    const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
-    const binary = atob(base64);
-    const array = [];
-    for (let i = 0; i < binary.length; i++) {
-      array.push(binary.charCodeAt(i));
-    }
-    return new Blob([new Uint8Array(array)], { type: mime });
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const payload = new FormData();
-
-    // Compare current formData with initialState to find changed fields
     const changedFields = {};
     Object.keys(formData).forEach((key) => {
       if (formData[key] !== initialState[key]) {
         changedFields[key] = formData[key];
       }
     });
-
-    // Append only changed fields to FormData
-    if (changedFields.fullName) payload.append("name", changedFields.fullName);
-    if (changedFields.email) payload.append("email", changedFields.email);
-    if (changedFields.phone) payload.append("phoneNumber", changedFields.phone);
-    if (changedFields.dob) payload.append("dob", changedFields.dob);
-    if (changedFields.gender) payload.append("gender", changedFields.gender);
-    if (changedFields.profileImage && changedFields.profileImage.startsWith("data:image")) {
-      const blob = dataURLtoBlob(changedFields.profileImage);
-      payload.append("profilePic", blob, "profile.jpg");
-    }
-
-    // Only append location if it has changed
-    if (changedFields.location) {
-      payload.append("location[coordinates][0]", "50.90");
-      payload.append("location[coordinates][1]", "80.09");
-    }
-
-    // Only dispatch if there are changes
     if (Object.keys(changedFields).length > 0) {
-      dispatch(updateUser(payload))
-        .then(() => {
-          dispatch(getUserProfile());
-        })
-        .catch((err) => {
-          console.error("Update failed:", err);
-        });
+      console.log('Updated fields:', changedFields);
+      alert('Profile updated successfully! (as of ' + new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ')');
     } else {
-      console.log("No changes detected, skipping API call.");
+      console.log('No changes detected.');
     }
   };
 
   const handleCancel = () => {
-    navigate("/");
+    navigate('/');
+  };
+
+  // Animation variants
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
+  };
+
+  const slideInLeft = {
+    hidden: { opacity: 0, x: -100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } }
+  };
+
+  const slideInRight = {
+    hidden: { opacity: 0, x: 100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 1 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const buttonHover = {
+    hover: { scale: 1.05, transition: { duration: 0.2 } }
   };
 
   return (
-    <div className="container py-lg-4 mb-5 mt-lg-5 px-3 px-md-5" style={{ borderRadius: "12px" }}>
-      <div
-        className="mt-5"
-        style={{
-          background: "linear-gradient(to right, #A18CD1, #FBC2EB)",
-          height: "80px",
-          borderTopLeftRadius: "12px",
-          borderTopRightRadius: "12px",
-        }}
-      ></div>
-
-      <form onSubmit={handleSubmit} className="bg-white mb-5 rounded-bottom shadow p-3 p-md-4">
-        <div className="d-flex align-items-center" style={{ marginTop: "-70px" }}>
-          <div className="position-relative me-3">
-            {formData.profileImage ? (
-              <img
-                src={formData.profileImage}
-                alt="Profile"
-                className="rounded-circle border bg-secondary"
-                style={{ objectFit: "cover" }}
-                width="100"
-                height="100"
-                loading="lazy"
-              />
-            ) : (
-              <div className="bg-secondary rounded-circle">
-                <FaUserCircle size={100} />
-              </div>
-            )}
-            <label
-              htmlFor="profileImageUpload"
-              className="position-absolute bottom-0 end-0 rounded-circle p-1"
-              style={{
-                width: "30px",
-                height: "30px",
-                backgroundColor: "#ca60ad",
-                opacity: 0.8,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-              }}
-            >
-              <FaCamera style={{ color: "white", fontSize: "14px" }} />
-            </label>
-          </div>
-          <input
-            type="file"
-            id="profileImageUpload"
-            accept="image/*"
-            onChange={handleImageChange}
-            hidden
-            style={{ boxShadow: "none" }}
-          />
-        </div>
-
-        <div className="row mt-4">
-          <div className="col-12 col-md-4 mb-3">
-            <label className="label">
-              Full Name <span className="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              name="fullName"
-              value={formData.fullName}
-              onChange={handleChange}
-              className="form-control"
-              style={{ boxShadow: "none" }}
-            />
-          </div>
-          <div className="col-12 col-md-4 mb-3">
-            <label className="label">
-              Email <span className="text-danger">*</span>
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData?.email}
-              onChange={handleChange}
-              className="form-control"
-              style={{ boxShadow: "none" }}
-            />
-          </div>
-          <div className="col-12 col-md-4 mb-3">
-            <label className="label">
-              Phone Number <span className="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              name="phone"
-              value={formData.phone}
-              disabled={user?.response?.phoneNumber || store?.userSignUp?.response?.phoneNumber || User?.phoneNumber}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (/^\d{0,10}$/.test(value)) {
-                  if (value === "" || /^[6-9]/.test(value)) {
-                    setFormData((prev) => ({ ...prev, phone: value }));
-                  }
-                }
-              }}
-              className="form-control"
-              maxLength={10}
-              style={{ boxShadow: "none" }}
-            />
-          </div>
-          <div className="col-12 col-md-4 mb-3">
-            <label className="label">Date of Birth</label>
-            <input
-              type="date"
-              name="dob"
-              value={formData.dob}
-              onChange={handleChange}
-              className="form-control"
-              style={{ boxShadow: "none" }}
-            />
-          </div>
-          <div className="col-12 col-md-4 mb-3">
-            <label className="label">Location / City</label>
-            <input
-              type="text"
-              name="location"
-              value={formData.location}
-              onChange={handleChange}
-              className="form-control"
-              style={{ boxShadow: "none" }}
-            />
-          </div>
-          <div className="col-12 col-md-4 mb-3">
-            <label className="label d-block">Gender</label>
-            {["Female", "Male", "Other"].map((g) => (
-              <div key={g} className="form-check form-check-inline">
-                <input
-                  className="form-check-input"
-                  type="radio"
-                  name="gender"
-                  value={g}
-                  checked={formData.gender === g}
-                  onChange={handleChange}
-                  style={{ boxShadow: "none" }}
-                />
-                <label className="form-check-label">{g}</label>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="d-flex flex-column flex-md-row justify-content-between justify-content-lg-end gap-3 mb-4">
-          <button type="button" className="btn btn-secondary px-4" onClick={handleCancel}>
-            Cancel
-          </button>
-          <button
-            type="submit"
-            className="btn text-white px-4"
-            style={{ backgroundColor: "#3DBE64" }}
+    <motion.div
+      ref={formRef}
+      initial="hidden"
+      animate={formInView ? 'visible' : 'hidden'}
+      variants={fadeInUp}
+      className="min-h-screen bg-gray-100 py-8"
+    >
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <motion.div 
+          variants={fadeInUp} 
+          className="bg-gradient-to-r from-blue-600 to-indigo-700 h-24 rounded-t-xl mb-0"
+        />
+        
+        {/* Form Card */}
+        <motion.form
+          onSubmit={handleSubmit}
+          className="bg-white rounded-b-xl shadow-xl -mt-16 p-6 lg:p-8"
+          variants={staggerContainer}
+          initial="hidden"
+          animate={formInView ? 'visible' : 'hidden'}
+        >
+          {/* Profile Header */}
+          <motion.div 
+            variants={slideInLeft} 
+            className="flex flex-col lg:flex-row items-center lg:items-start gap-6 mb-8"
           >
-            {userLoading ? <ButtonLoading /> : "Update"}
-          </button>
-        </div>
-      </form>
-    </div>
+            <div className="flex flex-col items-center lg:flex-row gap-6">
+              <div className="relative">
+                {formData.profileImage ? (
+                  <img
+                    src={formData.profileImage}
+                    alt="Profile"
+                    className="w-24 h-24 lg:w-28 lg:h-28 rounded-full border-4 border-white shadow-lg object-cover"
+                  />
+                ) : (
+                  <div className="w-24 h-24 lg:w-28 lg:h-28 bg-gray-200 rounded-full flex items-center justify-center">
+                    <FaUserCircle size={48} className="text-gray-400" />
+                  </div>
+                )}
+                <label
+                  htmlFor="profileImageUpload"
+                  className="absolute -bottom-2 -right-2 bg-blue-600 rounded-full p-2 cursor-pointer hover:bg-blue-700 transition-colors"
+                >
+                  <FaCamera className="text-white" size={16} />
+                </label>
+                <input
+                  type="file"
+                  id="profileImageUpload"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                  className="hidden"
+                />
+              </div>
+              
+              <div className="text-center lg:text-left">
+                <motion.h1 variants={fadeInUp} className="text-2xl lg:text-3xl font-bold text-gray-800 mb-1">
+                  Edit Profile
+                </motion.h1>
+                <motion.p variants={fadeInUp} className="text-gray-600">Update your personal information</motion.p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Form Inputs - Single Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Full Name */}
+            <motion.div variants={slideInLeft}>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Full Name <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                name="fullName"
+                value={formData.fullName}
+                onChange={handleChange}
+                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                required
+              />
+            </motion.div>
+
+            {/* Email */}
+            <motion.div variants={slideInRight}>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Email <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                required
+              />
+            </motion.div>
+
+            {/* Phone */}
+            <motion.div variants={slideInLeft}>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Phone Number <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (/^\d{0,10}$/.test(value)) {
+                    if (value === '' || /^[6-9]/.test(value)) {
+                      setFormData((prev) => ({ ...prev, phone: value }));
+                    }
+                  }
+                }}
+                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                maxLength={10}
+                required
+              />
+            </motion.div>
+
+            {/* Date of Birth */}
+            <motion.div variants={slideInRight}>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Date of Birth
+              </label>
+              <input
+                type="date"
+                name="dob"
+                value={formData.dob}
+                onChange={handleChange}
+                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              />
+            </motion.div>
+
+            {/* Location */}
+            <motion.div variants={slideInLeft}>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Location / City
+              </label>
+              <input
+                type="text"
+                name="location"
+                value={formData.location}
+                onChange={handleChange}
+                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              />
+            </motion.div>
+
+            {/* Gender */}
+            <motion.div variants={slideInRight} className="lg:col-span-1">
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Gender
+              </label>
+              <div className="space-y-2">
+                {['Female', 'Male', 'Other'].map((g) => (
+                  <div key={g} className="flex items-center">
+                    <input
+                      type="radio"
+                      name="gender"
+                      value={g}
+                      checked={formData.gender === g}
+                      onChange={handleChange}
+                      className="mr-2 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300"
+                    />
+                    <label className="text-sm text-gray-700 cursor-pointer">{g}</label>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Buttons - Bottom Aligned */}
+          <motion.div
+            className="flex flex-col sm:flex-row justify-end gap-4 mt-8 pt-6 border-t border-gray-200"
+            variants={staggerContainer}
+          >
+            <motion.button
+              type="button"
+              className="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+              onClick={handleCancel}
+              whileHover="hover"
+              variants={buttonHover}
+            >
+              Cancel
+            </motion.button>
+            <motion.button
+              type="submit"
+              className="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              whileHover="hover"
+              variants={buttonHover}
+            >
+              Update Profile
+            </motion.button>
+          </motion.div>
+        </motion.form>
+      </div>
+    </motion.div>
   );
 };
 

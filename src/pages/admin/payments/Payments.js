@@ -13,15 +13,7 @@ import {
   BsArrowUpRightCircleFill,
   BsFillArrowDownLeftCircleFill,
 } from "react-icons/bs";
-// import { formatDate, formatTime } from "../../../helpers/Formatting";
-// import {
-//   getBookingByStatus,
-//   getBookingDetailsById,
-// } from "../../../redux/thunks";
 import { Link } from "react-router-dom";
-// import { PaymentDetailsModal } from "./modals/PaymentDetailModal";
-// import { resetBookingData } from "../../../redux/admin/booking/slice";
-// import Pagination from "../../../helpers/Pagination";
 
 const Payments = () => {
   const [startDate, setStartDate] = useState(null);
@@ -29,13 +21,9 @@ const Payments = () => {
   const [showPaymentDetails, setShowPaymentDetails] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // const dispatch = useDispatch();
-  // const { getBookingData, getBookingLoading, getBookingDetailsData } =
-  //   useSelector((state) => state.booking);
   const [tab, setTab] = useState(0);
 
   const handleTabChange = (_, newValue) => {
-    // dispatch(resetBookingData());
     setTab(newValue);
     setCurrentPage(1);
   };
@@ -56,35 +44,87 @@ const Payments = () => {
     </button>
   );
 
-  const payments = [];
+  // Static payment data
+  const payments = [
+    {
+      _id: '1',
+      userName: 'John Doe',
+      contact: '+91 9876543210',
+      date: '2024-01-15',
+      time: '10:30 AM',
+      paymentMethod: 'UPI',
+      amount: 1500,
+      status: 'completed',
+      transactionId: 'TXN123456789'
+    },
+    {
+      _id: '2', 
+      userName: 'Jane Smith',
+      contact: '+91 9876543211',
+      date: '2024-01-14',
+      time: '02:15 PM',
+      paymentMethod: 'Credit Card',
+      amount: 2500,
+      status: 'completed',
+      transactionId: 'TXN123456790'
+    },
+    {
+      _id: '3',
+      userName: 'Mike Johnson',
+      contact: '+91 9876543212', 
+      date: '2024-01-13',
+      time: '11:45 AM',
+      paymentMethod: 'Net Banking',
+      amount: 800,
+      status: 'refunded',
+      transactionId: 'TXN123456791'
+    },
+    {
+      _id: '4',
+      userName: 'Sarah Wilson',
+      contact: '+91 9876543213',
+      date: '2024-01-12',
+      time: '04:20 PM', 
+      paymentMethod: 'UPI',
+      amount: 3200,
+      status: 'completed',
+      transactionId: 'TXN123456792'
+    },
+    {
+      _id: '5',
+      userName: 'David Brown',
+      contact: '+91 9876543214',
+      date: '2024-01-11',
+      time: '09:10 AM',
+      paymentMethod: 'Debit Card', 
+      amount: 1200,
+      status: 'refunded',
+      transactionId: 'TXN123456793'
+    }
+  ];
+  
+  // Filter payments based on tab
+  const filteredPayments = tab === 0 
+    ? payments.filter(p => p.status === 'completed')
+    : payments.filter(p => p.status === 'refunded');
+    
   const paymentDetails = {};
 
   const status = tab === 0 ? "" : "refunded";
   const sendDate = startDate && endDate;
-
-  // useEffect(() => {
-  //   const payload = { status, ownerId, page: currentPage };
-  //   if (sendDate) {
-  //     payload.startDate = formatDate(startDate);
-  //     payload.endDate = formatDate(endDate);
-  //   }
-
-  //   dispatch(getBookingByStatus(payload));
-  // }, [tab, sendDate, currentPage]);
 
   const ownerId = getOwnerFromSession()?._id;
   const [loadingPaymentId, setLoadingPaymentId] = useState(null);
 
   const handlePaymentDetails = async (id) => {
     setLoadingPaymentId(id);
-    // Payment details functionality disabled
     setLoadingPaymentId(null);
   };
 
   const summaryCards = [
     {
       title: "Today Collection",
-      value: "25Hrs",
+      value: "₹8,200",
       percent: "+15%",
       icon: <BsArrowUpRightCircleFill />,
       color: "success",
@@ -92,7 +132,7 @@ const Payments = () => {
     },
     {
       title: "Monthly Collection",
-      value: "30Hrs",
+      value: "₹1,25,000",
       percent: "-3.5%",
       icon: <BsFillArrowDownLeftCircleFill />,
       color: "danger",
@@ -100,7 +140,7 @@ const Payments = () => {
     },
     {
       title: "Refund Amount",
-      value: "3.5M",
+      value: "₹2,000",
       percent: "+15%",
       icon: <BsArrowUpRightCircleFill />,
       color: "success",
@@ -108,13 +148,12 @@ const Payments = () => {
     },
   ];
 
-  const totalRecords = 1;
+  const totalRecords = filteredPayments.length;
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
   };
 
-  const renderSlotTimes = (slotTimes) =>
-    slotTimes?.length ? slotTimes.map((slot) => slot.time).join(", ") : "-";
+
   return (
     <Container fluid className=" px-4">
       <h3 className="fw-bold">Payment</h3>
@@ -132,11 +171,6 @@ const Payments = () => {
                     <span
                       style={{
                         display: "inline-block",
-                        // transform:
-                        //   card.color === "danger"
-                        //     ? "rotate(45deg)"
-                        //     : "rotate(-45deg)",
-                        // transition: "transform 0.3s",
                       }}
                     >
                       {card.icon}
@@ -236,7 +270,7 @@ const Payments = () => {
               <div>Loading...</div>
             ) : (
               <>
-                {payments?.length > 0 ? (
+                {filteredPayments?.length > 0 ? (
                   <>
                     {/* Desktop Table */}
                     <div className="custom-scroll-container d-none d-md-block">
@@ -257,55 +291,44 @@ const Payments = () => {
                           </tr>
                         </thead>
                         <tbody>
-                          {payments?.map((item, index) => (
-                            <tr
-                              key={item?._id}
-                              className="table-data border-bottom align-middle text-center"
-                            >
-                              <td>
-                                {item?.userId?.name
-                                  ? item.userId.name.charAt(0).toUpperCase() +
-                                    item.userId.name.slice(1)
-                                  : "N/A"}
-                              </td>
-                              <td>
-                                {item?.userId?.countryCode || ""}{" "}
-                                {item?.userId?.phoneNumber || "N/A"}
-                              </td>
-                              <td>
-                                <div
-                                  style={{
-                                    display: "inline-grid",
-                                    gridTemplateColumns: "140px auto",
-                                    textAlign: "left",
-                                  }}
-                                >
-                                  <span className="fw-medium text-nowrap">
-                                    {item?.bookingDate}
-                                  </span>
-                                  <span className="text-muted ms-1">
-                                    {renderSlotTimes(
-                                      item?.slot?.[0]?.slotTimes
-                                    )}
-                                  </span>
+                          {filteredPayments.map((payment, index) => (
+                            <tr key={payment._id} className="table-data border-bottom">
+                              <td className="fw-medium">
+                                <div className="d-flex align-items-center">
+                                  <div 
+                                    className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                                    style={{ width: '32px', height: '32px', fontSize: '12px' }}
+                                  >
+                                    {payment.userName.charAt(0).toUpperCase()}
+                                  </div>
+                                  {payment.userName}
                                 </div>
                               </td>
-                              <td>
-                                {item?.bookingType
-                                  ?.slice(0, 1)
-                                  ?.toUpperCase()
-                                  ?.concat(item?.bookingType?.slice(1)) || "-"}
+                              <td className="text-muted">{payment.contact}</td>
+                              <td className="text-muted">
+                                <div>{payment.date}</div>
+                                <small className="text-muted">{payment.time}</small>
                               </td>
-                              <td>₹{item?.totalAmount}</td>
-                              <td
-                                style={{ cursor: "pointer" }}
-                                onClick={() => handlePaymentDetails(item?._id)}
-                              >
-                                {loadingPaymentId === item?._id ? (
-                                  <span>Loading...</span>
-                                ) : (
-                                  <FaEye className="text-primary" />
-                                )}
+                              <td>
+                                <span className={`badge ${
+                                  payment.paymentMethod === 'UPI' ? 'bg-success' :
+                                  payment.paymentMethod === 'Credit Card' ? 'bg-primary' :
+                                  payment.paymentMethod === 'Debit Card' ? 'bg-info' :
+                                  'bg-secondary'
+                                }`}>
+                                  {payment.paymentMethod}
+                                </span>
+                              </td>
+                              <td className="fw-bold text-success">₹{payment.amount}</td>
+                              <td>
+                                <button
+                                  className="btn btn-sm btn-outline-primary"
+                                  onClick={() => handlePaymentDetails(payment._id)}
+                                  disabled={loadingPaymentId === payment._id}
+                                >
+                                  <FaEye size={14} className="me-1" />
+                                  {loadingPaymentId === payment._id ? 'Loading...' : 'View'}
+                                </button>
                               </td>
                             </tr>
                           ))}
@@ -315,16 +338,13 @@ const Payments = () => {
 
                     {/* Mobile Card Layout */}
                     <div className="mobile-card-table d-block d-md-none">
-                      {payments?.map((item) => (
-                        <div key={item?._id} className="card">
+                      {filteredPayments.map((payment) => (
+                        <div key={payment._id} className="card">
                           <div className="card-body">
                             <div className="mobile-card-item">
                               <span className="mobile-card-label">User:</span>
                               <span className="mobile-card-value">
-                                {item?.userId?.name
-                                  ? item.userId.name.charAt(0).toUpperCase() +
-                                    item.userId.name.slice(1)
-                                  : "N/A"}
+                                {payment.userName}
                               </span>
                             </div>
                             <div className="mobile-card-item">
@@ -332,47 +352,50 @@ const Payments = () => {
                                 Contact:
                               </span>
                               <span className="mobile-card-value">
-                                {item?.userId?.countryCode || ""}{" "}
-                                {item?.userId?.phoneNumber || "N/A"}
+                                {payment.contact}
                               </span>
                             </div>
                             <div className="mobile-card-item">
                               <span className="mobile-card-label">Date:</span>
                               <span className="mobile-card-value">
-                                {item?.bookingDate}
+                                {payment.date}
                               </span>
                             </div>
                             <div className="mobile-card-item">
                               <span className="mobile-card-label">Time:</span>
                               <span className="mobile-card-value">
-                                {renderSlotTimes(item?.slot?.[0]?.slotTimes)}
+                                {payment.time}
                               </span>
                             </div>
                             <div className="mobile-card-item">
                               <span className="mobile-card-label">Method:</span>
                               <span className="mobile-card-value">
-                                {item?.bookingType
-                                  ?.slice(0, 1)
-                                  ?.toUpperCase()
-                                  ?.concat(item?.bookingType?.slice(1)) || "-"}
+                                <span className={`badge ${
+                                  payment.paymentMethod === 'UPI' ? 'bg-success' :
+                                  payment.paymentMethod === 'Credit Card' ? 'bg-primary' :
+                                  payment.paymentMethod === 'Debit Card' ? 'bg-info' :
+                                  'bg-secondary'
+                                }`}>
+                                  {payment.paymentMethod}
+                                </span>
                               </span>
                             </div>
                             <div className="mobile-card-item">
                               <span className="mobile-card-label">Amount:</span>
-                              <span className="mobile-card-value">
-                                ₹{item?.totalAmount}
+                              <span className="mobile-card-value fw-bold text-success">
+                                ₹{payment.amount}
                               </span>
                             </div>
                             <div className="mobile-card-item">
                               <span className="mobile-card-label">Action:</span>
                               <div className="mobile-card-value">
-                                {loadingPaymentId === item?._id ? (
+                                {loadingPaymentId === payment._id ? (
                                   <span>Loading...</span>
                                 ) : (
                                   <FaEye
                                     className="text-primary"
                                     onClick={() =>
-                                      handlePaymentDetails(item?._id)
+                                      handlePaymentDetails(payment._id)
                                     }
                                     size={18}
                                     style={{ cursor: "pointer" }}
